@@ -62,6 +62,8 @@ jobs:
       - name: Publish immutable release assets to the branch
         if: github.actor != 'github-actions[bot]'
         shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           rm -rf release-assets
           mkdir -p release-assets
@@ -74,4 +76,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: publish production assets [skip ci]"
-          git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
+          git push origin "HEAD:${TARGET_BRANCH}"

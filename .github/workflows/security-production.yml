@@ -49,29 +49,7 @@ jobs:
           GITLEAKS_VERSION: '8.30.1'
           GITLEAKS_ENABLE_COMMENTS: 'false'
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
-  codeql:
-    if: github.event_name != 'deployment_status' && github.event.repository.private == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      security-events: write
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript-typescript, actions]
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: github/codeql-action/init@bf58c2ac1f8060aa73f1225f461c80391348076a # v4
-        with:
-          languages: ${{ matrix.language }}
-          build-mode: none
-          queries: security-extended
-      - uses: github/codeql-action/analyze@bf58c2ac1f8060aa73f1225f461c80391348076a # v4
-        with:
-          category: /language:${{ matrix.language }}
+  # CodeQL remains managed by the repository existing default setup.
   semgrep:
     if: github.event_name != 'deployment_status'
     runs-on: ubuntu-latest

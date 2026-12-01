@@ -62,6 +62,8 @@ jobs:
       - name: Commit immutable asset snapshot
         if: github.actor != 'github-actions[bot]'
         shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -72,4 +74,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: pin current live assets [skip ci]"
-          git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
+          git push origin "HEAD:${TARGET_BRANCH}"
