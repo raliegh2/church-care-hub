@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public client publishable key already shipped in the application, and env-example identifier; no service-role keys"
+regexTarget = "secret"
+regexes = ['^VITE_ORGANIZATION_ID=?$', '^sb_publishable_jQr7KcgsDrPf0yptfJloXA_WtC93lpL$']
