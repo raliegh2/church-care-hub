@@ -1,0 +1,6 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateTarget,checkTarget} from './production-smoke.mjs';
+test('production targets cannot select arbitrary hosts, credentials or local addresses',()=>{for(const url of ['http://127.0.0.1','https://example.org','https://a.workers.dev.attacker.test','https://user:secret@a.workers.dev'])assert.throws(()=>validateTarget(url));assert.equal(validateTarget('https://a.workers.dev').hostname,'a.workers.dev');});
+test('a valid HTML entry receipt retains limits and missing-header coverage',async()=>{const result=await checkTarget({id:'p',url:'https://a.workers.dev',marker:'Actual App'},async()=>new Response('<title>Actual App</title>',{headers:{'content-type':'text/html'}}));assert.equal(result.state,'reachable');assert.equal(result.headers.nosniff,false);assert.equal(result.deploymentIdentity,'unverified');});
+test('a missing application marker never becomes a pass',async()=>{const result=await checkTarget({id:'p',url:'https://a.workers.dev',marker:'Actual App'},async()=>new Response('<title>Error page</title>',{headers:{'content-type':'text/html'}}));assert.equal(result.state,'failed');assert.match(result.error,/marker/);});
