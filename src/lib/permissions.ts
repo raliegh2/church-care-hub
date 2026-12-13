@@ -1,6 +1,6 @@
 import type { AppRole } from '../types';
 
-export type AppPage = 'dashboard' | 'attendance' | 'visitors' | 'members' | 'birthdays' | 'import' | 'admin';
+export type AppPage = 'dashboard' | 'crm' | 'attendance' | 'visitors' | 'members' | 'birthdays' | 'import' | 'admin';
 
 export const canManageAttendance = (role: AppRole) => role === 'pastor' || role === 'administrator';
 export const canManageVisitors = (role: AppRole) => role === 'usher' || role === 'pastor' || role === 'administrator';
@@ -10,6 +10,7 @@ export const canAdminister = (role: AppRole) => role === 'administrator';
 
 export function canAccessPage(role: AppRole, page: AppPage): boolean {
   if (page === 'dashboard') return true;
+  if (page === 'crm') return canManageVisitors(role);
   if (page === 'attendance') return canManageAttendance(role);
   if (page === 'visitors') return canManageVisitors(role);
   if (page === 'members') return canViewMembers(role);

@@ -1,8 +1,10 @@
 import { PostgrestClient } from '@supabase/postgrest-js';
 import { createReliableFetch } from './reliableFetch';
+import { isLocalCrm } from './crmMode';
+import { LOCAL_ORG, localDirectoryFetch } from './localCrm.mjs';
 
 export const canonicalAppOrigin = window.location.origin;
-export const organizationId = 'a9456be1-5b06-4fbb-b5c1-cd5b66b3ff6a';
+export const organizationId = isLocalCrm ? LOCAL_ORG : 'a9456be1-5b06-4fbb-b5c1-cd5b66b3ff6a';
 export const recoveryToken = window.location.pathname === '/reset-password'
   ? new URLSearchParams(window.location.search).get('token') : null;
 export interface AuthError { message: string; status?: number; code?: string }
@@ -20,6 +22,7 @@ function publish(event: AuthEvent, session: Session | null) {
   listeners.forEach(listener => listener(event, session));
 }
 export async function accountRequest(path: string, body?: unknown) {
+  if (isLocalCrm) return { data: null, error: { message: 'Accounts are not used in the local test CRM.', status: 403 } as AuthError };
   try {
     const response = await fetch(`/api/auth/${path}`, {
       method: body === undefined ? 'GET' : 'POST',
@@ -34,6 +37,7 @@ export async function accountRequest(path: string, body?: unknown) {
 }
 const reliableDataFetch = createReliableFetch((input, init) => fetch(input, { ...init, credentials: 'same-origin' }));
 const data = new PostgrestClient(`${canonicalAppOrigin}/api/rest/v1`, { fetch: async (input, init) => {
+  if (isLocalCrm) return localDirectoryFetch(input, init);
   const headers = new Headers(init?.headers);
   // Partition in-flight reads across account changes. This marker grants no access.
   headers.set('X-Session-Generation', String(sessionGeneration));

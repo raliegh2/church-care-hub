@@ -42,7 +42,7 @@ function personContext(type: PersonType, person: Person): string {
   return member.ministry || member.address || 'Member record';
 }
 
-export function PeoplePage({ type, userId, role }: { type: PersonType; userId: string; role: AppRole }) {
+export function PeoplePage({ type, userId, role, initialPersonId = null }: { type: PersonType; userId: string; role: AppRole; initialPersonId?: string | null }) {
   const [people, setPeople] = useState<Person[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -83,6 +83,7 @@ export function PeoplePage({ type, userId, role }: { type: PersonType; userId: s
     const request = ++peopleRequest.current;
     setLoadingPeople(true);
     let builder = backend.from(table).select('*').eq('organization_id', organizationId).eq('active', true);
+    if (initialPersonId) builder = backend.from(table).select('*').eq('organization_id', organizationId).eq('id', initialPersonId);
     const fields = type === 'visitor' ? ['full_name', 'optional_contact', 'address'] : ['first_name', 'last_name', 'email', 'phone', 'address', 'ministry'];
     const terms = search.replace(/[^\p{L}\p{N}\s@.+_-]/gu, '').trim().slice(0, 120).split(/\s+/).filter(Boolean).slice(0, 6);
     for (const term of terms) builder = builder.or(fields.map(field => `${field}.ilike.%${term}%`).join(','));
@@ -98,7 +99,7 @@ export function PeoplePage({ type, userId, role }: { type: PersonType; userId: s
     const next = (data || []).slice(0, 50) as Person[];
     setPeople(next);
     setSelectedId(current => current && next.some(person => person.id === current) ? current : next[0]?.id || null);
-  }, [type, search, page]);
+  }, [type, search, page, initialPersonId]);
 
   const loadCareRecord = useCallback(async (personId: string | null, historyOffset = 0) => {
     const request = ++careRequest.current;
@@ -205,6 +206,7 @@ export function PeoplePage({ type, userId, role }: { type: PersonType; userId: s
             <button className="primary" onClick={() => setEditing(null)}><Plus size={18} /> Add {type}</button>
           </div>
           <label className="search directory-search"><Search size={18} /><input value={query} maxLength={120} onChange={event => setQuery(event.target.value)} placeholder={`Search ${type === 'visitor' ? 'visitors' : 'members'}`} /></label>
+          {initialPersonId && <a className="secondary" href={`#${type === 'visitor' ? 'visitors' : 'members'}`}>Show full directory</a>}
           <div className="action-row" aria-label="Directory pages">
             <button className="secondary" disabled={page === 0 || loadingPeople} onClick={() => setPage(value => value - 1)}>Previous</button>
             <span role="status">{loadingPeople ? 'Loading…' : `Page ${page + 1}`}</span>

@@ -15,8 +15,11 @@ const ImportPage = lazy(() => import('./pages/ImportPage').then(module => ({ def
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PendingPage } from './pages/PendingPage';
 const PeoplePage = lazy(() => import('./pages/PeoplePage').then(module => ({ default: module.PeoplePage })));
+const CrmPage = lazy(() => import('./pages/CrmPage').then(module => ({ default: module.CrmPage })));
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import type { UserProfile } from './types';
+import { isLocalCrm } from './lib/crmMode';
+const LocalCrmApp = lazy(() => import('./LocalCrmApp'));
 
 /** A recovery link that arrived with credentials the client can still redeem. */
 const arrivedFromRecoveryLink = Boolean(recoveryToken) || (authCallback.type === 'recovery' && authCallback.hasToken);
@@ -41,7 +44,23 @@ function SitePage({ children }: { children: ReactNode }) {
   );
 }
 
+const knownPages: AppPage[] = ['dashboard','crm','attendance','visitors','members','birthdays','import','admin'];
+function routePage(): AppPage {
+  const value = window.location.hash.slice(1).split('/')[0] as AppPage;
+  return knownPages.includes(value) ? value : window.location.pathname === '/crm' ? 'crm' : 'dashboard';
+}
+
 export default function App() {
+  if (!isLocalCrm && window.location.pathname === '/' && window.location.hash.split('/')[0] === '#crm') return <LocalCrmRedirect />;
+  return isLocalCrm ? <Suspense fallback={<Loading />}><LocalCrmApp /></Suspense> : <AuthenticatedApp />;
+}
+
+function LocalCrmRedirect() {
+  useEffect(() => { window.location.replace('/crm#crm'); }, []);
+  return <Loading />;
+}
+
+function AuthenticatedApp() {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -52,10 +71,17 @@ export default function App() {
   // unchanged and their next sign-in attempt failing.
   const [recovering, setRecovering] = useState(arrivedFromRecoveryLink);
   const [notice, setNotice] = useState<AuthNotice | null>(initialNotice);
-  const [page, setPage] = useState<AppPage>('dashboard');
+  const [page, setPage] = useState<AppPage>(routePage);
+  const [personRoute, setPersonRoute] = useState(() => window.location.hash.split('/')[1] || null);
   const loadedUserId = useRef<string | null>(null);
   const profileRequest = useRef(0);
   const [profileError, setProfileError] = useState('');
+
+  useEffect(() => {
+    const change = () => { setPage(routePage()); setPersonRoute(window.location.hash.split('/')[1] || null); };
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
 
   const loadProfile = useCallback(async (current: Session | null) => {
     const request = ++profileRequest.current;
@@ -192,7 +218,8 @@ export default function App() {
 
   const safePage = canAccessPage(profile.role, page) ? page : 'dashboard';
   const selectPage = (nextPage: AppPage) => {
-    if (canAccessPage(profile.role, nextPage)) setPage(nextPage);
+    if (nextPage === 'crm') { window.location.assign('/crm#crm'); return; }
+    if (canAccessPage(profile.role, nextPage)) { setPage(nextPage); window.location.hash = nextPage; }
   };
 
   return (
@@ -207,8 +234,9 @@ export default function App() {
           />
         )}
         {safePage === 'attendance' && <AttendancePage userId={session.user.id} />}
-        {safePage === 'visitors' && <PeoplePage type="visitor" userId={session.user.id} role={profile.role} />}
-        {safePage === 'members' && <PeoplePage type="member" userId={session.user.id} role={profile.role} />}
+        {safePage === 'crm' && <CrmPage profile={profile} />}
+        {safePage === 'visitors' && <PeoplePage type="visitor" userId={session.user.id} role={profile.role} initialPersonId={personRoute} />}
+        {safePage === 'members' && <PeoplePage type="member" userId={session.user.id} role={profile.role} initialPersonId={personRoute} />}
         {safePage === 'birthdays' && <BirthdaysPage />}
         {safePage === 'import' && <ImportPage userId={session.user.id} />}
         {safePage === 'admin' && <AdminPage userId={session.user.id} />}

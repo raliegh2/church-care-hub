@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import {
   Cake,
   ClipboardCheck,
+  ListChecks,
   ContactRound,
   FileUp,
   LayoutDashboard,
@@ -31,6 +32,7 @@ export interface NavItem {
 const roleLabel = (role: AppRole) => role === 'administrator' ? 'Administrator' : role === 'pastor' ? 'Pastor' : 'Usher';
 
 function pageDescription(role: AppRole, page: AppPage): string {
+  if (page === 'crm') return 'Coordinate people, assignments and the next care action across Central Islip SDA.';
   if (page === 'dashboard') {
     return role === 'usher'
       ? 'Track visitor activity and make sure every follow-up is handled.'
@@ -52,12 +54,14 @@ export function AppShell({
   setPage,
   signOut,
   children,
+  localTestMode = false,
 }: {
   profile: UserProfile;
   page: AppPage;
   setPage: (page: AppPage) => void;
   signOut: () => void;
   children: ReactNode;
+  localTestMode?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const role: AppRole = profile.role;
@@ -68,6 +72,7 @@ export function AppShell({
       icon: <LayoutDashboard size={18} />,
     },
     { key: 'visitors', label: 'Visitor care', icon: <ContactRound size={18} /> },
+    { key: 'crm', label: 'CI Church CRM', icon: <ListChecks size={18} /> },
   ];
 
   if (canManageAttendance(role)) {
@@ -84,20 +89,21 @@ export function AppShell({
     items.push({ key: 'admin', label: 'Administrator center', icon: <ShieldCheck size={18} /> });
   }
 
-  const current = items.find(item => item.key === page);
+  const navigation = localTestMode ? items.filter(item => ['crm','visitors','members'].includes(item.key)) : items;
+  const current = navigation.find(item => item.key === page);
 
   return (
     <div className="app-shell" data-role={role}>
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <div className="sidebar-top">
-          <Brand subtitle={`${roleLabel(role)} workspace`} />
+          <Brand subtitle={localTestMode ? 'Local test workspace' : `${roleLabel(role)} workspace`} />
           <button className="icon-btn sidebar-close" aria-label="Close menu" onClick={() => setOpen(false)}>
             <X />
           </button>
         </div>
 
         <nav aria-label={`${roleLabel(role)} workspace navigation`}>
-          {items.map(item => (
+          {navigation.map(item => (
             <button
               key={item.key}
               className={page === item.key ? 'active' : ''}
@@ -114,15 +120,15 @@ export function AppShell({
 
         <div className="sidebar-footer">
           <div className="sidebar-role-card">
-            <small>{profile.role_status === 'approved' ? 'Approved role' : 'Role status'}</small>
-            <strong>{roleLabel(role)}</strong>
-            <span>{roleResponsibility(role)}</span>
+            <small>{localTestMode ? 'Fictional data' : profile.role_status === 'approved' ? 'Approved role' : 'Role status'}</small>
+            <strong>{localTestMode ? 'Local testing' : roleLabel(role)}</strong>
+            <span>{localTestMode ? 'Saved on this device. Not synced to live church records.' : roleResponsibility(role)}</span>
           </div>
           <div className="user-chip">
             <strong>{profile.display_name}</strong>
             <small>Central Islip SDA</small>
           </div>
-          <button onClick={signOut}><LogOut size={17} /> Sign out</button>
+          {!localTestMode && <button onClick={signOut}><LogOut size={17} /> Sign out</button>}
         </div>
       </aside>
 
@@ -132,11 +138,11 @@ export function AppShell({
             <Menu />
           </button>
           <div className="workspace-heading">
-            <div className="eyebrow">{roleLabel(role)} workspace</div>
+            <div className="eyebrow">{localTestMode ? 'Local test workspace' : `${roleLabel(role)} workspace`}</div>
             <h1>{current?.label || 'Workspace'}</h1>
             <p>{pageDescription(role, page)}</p>
           </div>
-          <span className="workspace-role-pill">{roleLabel(role)}</span>
+          <span className="workspace-role-pill">{localTestMode ? 'Test data' : roleLabel(role)}</span>
         </header>
         <main className="content">{children}</main>
       </section>

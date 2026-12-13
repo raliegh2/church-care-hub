@@ -3,6 +3,7 @@ import catalog from './source-catalog.json' with { type: 'json' };
 import { handleSecureLogin } from './secure-login.mjs';
 import { getAuth, handleAuth } from './auth.mjs';
 import { boundedText } from './request-body.mjs';
+import { handleCrm } from './crm.mjs';
 
 const publicTables = new Set(['user_profiles', 'visitors', 'members', 'care_notes', 'visit_records', 'attendance_sessions']);
 const schemas = new Map(catalog.catalog.map(table => [table.table, table.columns]));
@@ -240,6 +241,7 @@ const application = {
         if (origin !== env.PUBLIC_BASE_URL) throw error('Origin is not allowed', 403);
       }
       const actor = await authenticate(request, env);
+      if (url.pathname.startsWith('/api/rest/v1/crm/')) return await handleCrm(request, env, actor);
       return url.pathname.startsWith('/api/rest/v1/rpc/') ? await rpc(request, env, actor) : await handleData(request, env, actor);
     } catch (failure) {
       const status = failure.status || (/constraint/i.test(failure.message) ? 409 : 500);

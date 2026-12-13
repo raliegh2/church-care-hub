@@ -1,0 +1,40 @@
+{
+  "name": "ci-church-desktop",
+  "version": "1.0.0",
+  "description": "Central Islip SDA shared CRM and ChurchCareHub Windows applications",
+  "author": "Cyventura",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:mac": "node build-mac.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.0.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "policy.cjs",
+      "target.json",
+      "offline.html",
+      "package.json",
+      "icon.ico"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": true,
+      "signExecutable": false,
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

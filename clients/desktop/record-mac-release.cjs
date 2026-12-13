@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname,'..');
+const receipt = JSON.parse(fs.readFileSync(path.join(root,'evidence/mac-build/package-verification.json')));
+const manifest = JSON.parse(fs.readFileSync(path.join(root,'release-manifest.json')));
+manifest.files = manifest.files.filter(f=>!f.file.includes('ci-church-crm-mac'));
+manifest.files.push(...receipt.packages);
+manifest.macBuild = {format:'zip-app',architectures:['arm64','x64'],minimumMacOS:'13.0',signed:false,notarized:false,launchTested:false,packageChecksPassed:true};
+fs.writeFileSync(path.join(root,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+fs.writeFileSync(path.join(root,'SHA256SUMS.txt'),manifest.files.map(f=>f.sha256+'  '+f.file).join('\n')+'\n');
+fs.writeFileSync(path.join(root,'releases/ci-church-crm-mac/SHA256SUMS-MAC.txt'),receipt.packages.map(f=>f.sha256+'  '+path.basename(f.file)).join('\n')+'\n');
