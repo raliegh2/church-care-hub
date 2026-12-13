@@ -1,0 +1,4 @@
+# Public Supabase publishable client key; conveys no server privilege.
+dc08fbd3843c3d9256492cab5da4067023b05986:src/lib/supabase.ts:generic-api-key:11
+# Public Supabase publishable client key documented for browser configuration.
+7e832e7e7dac9e6130d510a6d31a8f94f64fb2cd:README.md:generic-api-key:23
