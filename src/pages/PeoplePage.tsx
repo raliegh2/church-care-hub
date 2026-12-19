@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import {
   CheckCircle2,
   ChevronRight,
@@ -19,6 +19,28 @@ type PersonType = 'visitor' | 'member';
 function localDateTimeValue(): string {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+}
+
+function lastSabbathStart(now = new Date()): Date {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  start.setDate(start.getDate() - (((start.getDay() + 1) % 7) || 7));
+  return start;
+}
+
+function orderGroup(value: string): string {
+  const time = new Date(value).getTime();
+  if (time >= lastSabbathStart().getTime()) return 'Since last Sabbath';
+  if (Date.now() - time <= 31 * 86_400_000) return 'Past month';
+  return 'Earlier';
+}
+
+function orderGroupStarts(values: string[], index: number): boolean {
+  return index === 0 || orderGroup(values[index]) !== orderGroup(values[index - 1]);
+}
+
+function orderDate(value: string): string {
+  const date = new Date(value);
+  return `${date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })} · ${date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;
 }
 
 function personName(type: PersonType, person: Person): string {
@@ -381,11 +403,14 @@ function PersonDetail({
         <div>
           <div className="history-heading"><h3>Visit history</h3><span aria-label={`${visits.length} visits loaded`}>{visits.length}</span></div>
           <div className="timeline-list">
-            {visits.map(visit => (
-              <article key={visit.id}>
-                <div><strong>{outcomeLabel(visit.outcome)}</strong><small>{new Date(visit.visited_at).toLocaleString()}</small></div>
-                {visit.summary && <p>{visit.summary}</p>}
-              </article>
+            {visits.map((visit, index) => (
+              <Fragment key={visit.id}>
+                {orderGroupStarts(visits.map(item => item.visited_at), index) && <h4 className="order-group">{orderGroup(visit.visited_at)}</h4>}
+                <article>
+                  <div className="order-line"><strong>{outcomeLabel(visit.outcome)}</strong><span className="order-leader" aria-hidden="true" /><time dateTime={visit.visited_at} title={new Date(visit.visited_at).toLocaleString()}>{orderDate(visit.visited_at)}</time></div>
+                  {visit.summary && <p>{visit.summary}</p>}
+                </article>
+              </Fragment>
             ))}
             {visits.length === 0 && <p className="muted-copy">No visits have been recorded.</p>}
           </div>
@@ -393,12 +418,16 @@ function PersonDetail({
         <div>
           <div className="history-heading"><h3>Care notes</h3><span aria-label={`${notes.length} care notes loaded`}>{notes.length}</span></div>
           <div className="timeline-list">
-            {notes.map(note => (
-              <article key={note.id} className={note.status === 'resolved' ? 'resolved-note' : ''}>
-                <div><strong>{noteTypeLabel(note.note_type)}</strong><small>{new Date(note.created_at).toLocaleString()} · {note.status === 'resolved' ? 'Resolved' : 'Open'}</small></div>
-                <p>{note.note_text}</p>
-                <button className="text-btn compact-action" onClick={() => void onResolveNote(note)}>{note.status === 'resolved' ? 'Reopen note' : 'Mark resolved'}</button>
-              </article>
+            {notes.map((note, index) => (
+              <Fragment key={note.id}>
+                {orderGroupStarts(notes.map(item => item.created_at), index) && <h4 className="order-group">{orderGroup(note.created_at)}</h4>}
+                <article className={note.status === 'resolved' ? 'resolved-note' : 'open-note'}>
+                  <div className="order-line"><strong>{noteTypeLabel(note.note_type)}</strong><span className="order-leader" aria-hidden="true" /><time dateTime={note.created_at} title={new Date(note.created_at).toLocaleString()}>{orderDate(note.created_at)}</time></div>
+                  <small className="order-status">{note.status === 'resolved' ? 'Resolved' : 'Open'}</small>
+                  <p>{note.note_text}</p>
+                  <button className="text-btn compact-action" onClick={() => void onResolveNote(note)}>{note.status === 'resolved' ? 'Reopen note' : 'Mark resolved'}</button>
+                </article>
+              </Fragment>
             ))}
             {notes.length === 0 && <p className="muted-copy">No support needs have been recorded.</p>}
           </div>

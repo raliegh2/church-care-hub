@@ -1,60 +1,82 @@
 ---
 name: "Church Care Hub"
-description: "A calm, joined care register for discreet ministry handoffs."
+description: "Care records set like a Sabbath bulletin: warm paper, an Adventist green rail, names in serif, history as an order of service."
 colors:
-  evergreen-deep: "#123d2c"
-  evergreen-action: "#245b43"
-  evergreen-soft: "#e8f0eb"
-  sda-yellow: "#f4c430"
-  yellow-deep: "#987316"
-  yellow-wash: "#fff8d8"
-  ink: "#24312c"
-  muted: "#64716b"
-  mineral-rule: "#d9e0dc"
-  mineral-rule-strong: "#bac7c0"
-  paper: "#f3f4ef"
-  surface: "#ffffff"
-  surface-subtle: "#f7f8f5"
-  directory-wash: "#eef3f0"
+  pew-950: "#12301f"
+  pew-900: "#183e29"
+  pew-800: "#1f4d35"
+  pew-700: "#2b6346"
+  pew-100: "#e3ebe2"
+  on-green: "#f5f0e4"
+  on-green-soft: "#c9d6c9"
+  sabbath-yellow: "#f2c230"
+  sabbath-yellow-ink: "#6b5108"
+  sabbath-yellow-wash: "#fbf0c4"
+  paper: "#f5f0e4"
+  paper-sheet: "#fffcf4"
+  paper-sunk: "#efe8d8"
+  field: "#fffefa"
+  ink: "#1d2721"
+  ink-soft: "#3c4740"
+  muted: "#5a6158"
+  rule: "#d8ceb8"
+  rule-strong: "#b3a689"
+  danger: "#9b2f2a"
 typography:
-  headline:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "29px"
-    fontWeight: 700
+  masthead:
+    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "36px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
+  record-name:
+    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "32px"
+    fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: "-0.03em"
-  title:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "26px"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.03em"
-  body:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    letterSpacing: "-0.015em"
+  section:
+    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  roll-name:
+    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  rubric:
+    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "normal"
+  body:
+    fontFamily: "Public Sans Variable, Public Sans, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "normal"
   label:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "13px"
-    fontWeight: 700
+    fontFamily: "Public Sans Variable, Public Sans, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "normal"
   metadata:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "11px"
-    fontWeight: 650
+    fontFamily: "Public Sans Variable, Public Sans, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0.04em"
 rounded:
   none: "0"
-  nav: "5px"
-  control: "6px"
-  surface: "8px"
-  register: "10px"
-  panel: "12px"
+  control: "8px"
+  sheet: "12px"
   pill: "999px"
+  dot: "50%"
 spacing:
   micro: "4px"
   xs: "8px"
@@ -65,256 +87,191 @@ spacing:
   xxl: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.evergreen-deep}"
-    textColor: "{colors.surface}"
+    backgroundColor: "{colors.pew-800}"
+    textColor: "{colors.on-green}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "11px 16px"
+    padding: "11px 18px"
   button-primary-hover:
-    backgroundColor: "{colors.evergreen-action}"
-    textColor: "{colors.surface}"
+    backgroundColor: "{colors.pew-950}"
+    textColor: "{colors.on-green}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "11px 16px"
+    padding: "11px 18px"
   button-secondary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.evergreen-deep}"
+    backgroundColor: "{colors.paper-sheet}"
+    textColor: "{colors.pew-900}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "11px 16px"
-  nav-active:
-    backgroundColor: "rgba(255, 255, 255, 0.12)"
-    textColor: "{colors.surface}"
+    padding: "11px 18px"
+  nav-item:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-green-soft}"
     typography: "{typography.label}"
-    rounded: "{rounded.nav}"
+    rounded: "{rounded.control}"
+    height: "42px"
+  nav-active:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.pew-950}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "42px"
   role-pill:
-    backgroundColor: "{colors.evergreen-soft}"
-    textColor: "{colors.evergreen-action}"
+    backgroundColor: "transparent"
+    textColor: "{colors.pew-900}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "8px 14px"
-  directory-search:
-    backgroundColor: "{colors.surface-subtle}"
+  sheet:
+    backgroundColor: "{colors.paper-sheet}"
     textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
-  directory-row-selected:
-    backgroundColor: "{colors.yellow-wash}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "15px 17px 14px 20px"
-  care-status:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "20px 24px"
-  field-solid:
-    backgroundColor: "{colors.surface-subtle}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    padding: "13px 14px"
-  care-dialog:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.register}"
+    rounded: "{rounded.sheet}"
     padding: "24px"
-  authenticated-overview:
-    backgroundColor: "{colors.surface}"
+  directory-row-selected:
+    backgroundColor: "{colors.paper-sunk}"
+    textColor: "{colors.pew-950}"
+    typography: "{typography.roll-name}"
+    rounded: "{rounded.none}"
+  field:
+    backgroundColor: "{colors.field}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.register}"
-    padding: "0"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "12px 14px"
+  order-group:
+    textColor: "{colors.pew-800}"
+    typography: "{typography.rubric}"
+  order-line:
+    textColor: "{colors.pew-950}"
+    typography: "{typography.roll-name}"
+  due-next-dot:
+    backgroundColor: "{colors.sabbath-yellow}"
+    rounded: "{rounded.dot}"
+    size: "9px"
+  care-focus:
+    backgroundColor: "{colors.pew-900}"
+    textColor: "{colors.on-green}"
+    rounded: "{rounded.sheet}"
+    padding: "20px"
 ---
 
 # Design System: Church Care Hub
 
 ## Overview
 
-**Creative North Star: "Welcome Desk Handoff"**
+**Creative North Star: "The Sabbath Bulletin"**
 
-Church Care Hub feels like one composed handoff register at a church welcome desk: orderly, discreet, and ready for the next ministry worker. The visual system makes operational continuity tangible through joined compartments, literal labels, quiet typography, and a restrained paper-and-rule material language.
+Church Care Hub reads like the printed order of service a member holds on Sabbath morning. Content sits on warm bulletin paper and cream sheets; people's names and page titles are set in a dignified serif; and each record's history runs in order like the service itself: event, dotted leader, date. A deep Adventist green rail holds the navigation and committed actions, so the workspace stays recognisably Central Islip SDA without shouting.
 
-Deep evergreen establishes trust and owns navigation and committed actions. SDA yellow stays rare and legible as the church mark, current-record wash, selection marker, current or Sabbath context signal, guidance state, and focus signal. Warm neutrals keep those roles separated, while compact density lets ushers move quickly without making a person feel like a metric.
+The register is operational (Operate mode). The world lends type, palette, density and one signature move. It never changes the layout model, navigation or controls the ministry already relies on. All routes, roles, attendance, people, birthday, import and administration features are unchanged.
 
 **Key Characteristics:**
-
-- One continuous care register instead of a pile of floating cards.
-- Authenticated overview greetings paired with visible Eastern time and joined role-specific metrics.
-- Deep evergreen navigation and actions, with SDA yellow reserved for identity and state.
-- Quiet Plus Jakarta Sans hierarchy with plain operational wording.
-- Joined desktop panes and directory-first mobile stacking.
-- Fine mineral rules, solid fields, restrained corners, and low ambient depth.
-- Purposeful selection motion with an equivalent reduced-motion state.
+- Warm paper ground with cream sheets, hairline rules and a double rule closing every masthead.
+- Deep green rail and actions; the active page is a paper tab lifted out of the green.
+- Source Serif 4 for people, page names and record sections; Public Sans for every control, label and number.
+- Care history set as an order of service, grouped Since last Sabbath / Past month / Earlier.
+- SDA yellow only in the church mark and the due-next dot.
+- Flat sheets; the only shadow belongs to dialogs.
 
 ## Colors
 
-The palette is a disciplined evergreen-and-yellow identity carried by ivory paper, white work surfaces, dark ink, and mineral dividers.
+The palette is paper, ink and one green, with yellow held back as a signal.
 
 ### Primary
-
-- **Deep Evergreen:** Owns the application rail, trust-bearing surfaces, and primary actions.
-- **Action Evergreen:** Handles hover states, icons, and supporting green emphasis without competing with the rail.
-- **Soft Evergreen:** Supports quiet role pills and low-emphasis positive context.
+- **Pew Green** (#183e29, `pew-900`): the rail, the next-care-focus sheet, legacy evergreen tokens.
+- **Action Green** (#1f4d35, `pew-800`): primary buttons, the selected row's inset edge, focus-adjacent accents, period headings.
+- **Deep Pew** (#12301f, `pew-950`): headings, names and the primary hover.
 
 ### Secondary
-
-- **SDA Yellow:** Marks the church identity, the shared selection dot, and compact current, Sabbath, focus, or guidance states inside neutral surfaces.
-- **Deep Yellow:** Carries restrained text actions where yellow must remain readable rather than fill a large area.
-- **Yellow Wash:** Identifies the current directory record without turning the row into a promotional banner.
+- **Sabbath Yellow** (#f2c230): the church mark and the due-next dot. Its ink (#6b5108) carries yellow-coded text such as "Open" and the next-birthday rubric; its wash (#fbf0c4) is reserved for a birthday that is today.
 
 ### Neutral
-
-- **Ink:** Primary readable content and record values.
-- **Muted Ink:** Supporting descriptions, metadata, and empty-state language.
-- **Mineral Rule:** The default divider that constructs the register.
-- **Strong Mineral Rule:** Field boundaries and stronger section endings.
-- **Ivory Paper:** The page ground around the working register.
-- **White Surface:** Active work areas, fields where specified, and contiguous record sections.
-- **Subtle Surface:** Solid field fill, history ground, and quiet hover treatment.
-- **Directory Wash:** A faint cool-green tint that distinguishes the compact directory from the white record pane.
+- **Bulletin Paper** (#f5f0e4): page ground and the active nav tab.
+- **Sheet** (#fffcf4): panels, the directory and the record.
+- **Sunk Paper** (#efe8d8): table headers, the selected row and the order-of-service band.
+- **Field** (#fffefa): inputs, kept slightly brighter than the sheet.
+- **Ink** (#1d2721), **Soft Ink** (#3c4740), **Muted** (#5a6158): text, by emphasis. Muted on paper measures about 5.6:1.
+- **Rule** (#d8ceb8) and **Strong Rule** (#b3a689): hairlines, dotted leaders and the double rule.
 
 ### Named Rules
+**The Separated Signal Rule.** Green and yellow never share a surface edge. Paper or a hairline sits between them; the brand mark carries a green-and-paper ring for exactly this reason.
 
-**The Separated Signal Rule.** Evergreen and yellow never merge into a large blended surface; neutral paper and rules keep their semantic roles distinct.
-
-**The Yellow Means Here Rule.** Use yellow only for identity, current selection, current or Sabbath context, guidance, and focus; its rarity is what makes it useful.
+**The Due-Next Rule.** Yellow inside the workspace means "this needs someone next": an open care note, the next birthday, the pending-requests count. Selection is green, never yellow.
 
 ## Typography
 
-**Display Font:** Plus Jakarta Sans (with system sans fallbacks)
-**Body Font:** Plus Jakarta Sans (with system sans fallbacks)
+**Display font:** Source Serif 4 (variable, self-hosted via @fontsource-variable/source-serif-4, roman and italic).
+**UI font:** Public Sans (variable, self-hosted via @fontsource-variable/public-sans).
 
-**Character:** A quiet workhorse sans throughout. Weight, scale, and compact metadata create hierarchy; decorative display faces, novelty lettering, and ornamental kickers are absent.
+The serif gives names the dignity they have on a printed bulletin. The sans keeps forms, tables and counts plain and legible. Both are served from the app's own origin, so the `font-src 'self'` policy stands.
 
 ### Hierarchy
-
-- **Headline** (700, 29px, 1.15): Selected-person names and the strongest in-register heading; tight tracking keeps the work surface compact.
-- **Title** (700, 26px, 1.15): Directory and section ownership headings.
-- **Body** (400, 16px, 1.55): Instructions, entered content, and primary reading copy.
-- **Label** (700, 13px, 1.3): Buttons, form labels, status names, and operational actions.
-- **Metadata** (650, 11px, 0.04em): Uppercase fact labels and compact record metadata; values remain sentence case.
+- **Masthead** (serif 600, 36px desktop / 30px ≤900px, -0.015em): the page name.
+- **Record name** (serif 600, 32px): the selected person.
+- **Section** (serif 600, 21–30px): directory, care-entry and dashboard panel titles. History headings use the italic.
+- **Roll name** (serif 600, 16–17px): people in the directory, priority queue, birthday roll and order lines.
+- **Rubric** (serif italic 500, 14–15px): period headings and card rubrics such as "Next member birthday", in sentence case.
+- **Body** (Public Sans 400, 15px, line-height 1.55): descriptions and notes.
+- **Label** (Public Sans 600, 14px): buttons, nav, field labels.
+- **Metadata** (Public Sans 600, 12px, 0.04em): fact captions and statuses. Numbers use tabular figures.
 
 ### Named Rules
-
-**The Workhorse Rule.** Let one sans family carry every role and make hierarchy through disciplined size and weight, never through decorative type.
+**The Name-in-Serif Rule.** Anything that is a person, a page or a section is set in the serif. Anything you click, type into or count is set in the sans.
 
 ## Layout
 
-The workspace sits inside a maximum content width of 1600px. The authenticated dashboard begins with one joined overview register: the role-and-profile greeting and visible Eastern-time context share the upper compartment, and ruled metric cells close the same silhouette below. At full desktop width, pastors and administrators receive four metric columns while ushers receive three. The four-column register condenses to two columns below 1100px; the usher register becomes one column below 900px, and every dashboard metric register becomes one contiguous column at 620px and below without horizontal overflow.
-
-On desktop, the People surface is a joined two-column register with no gap: a compact directory between 300px and 340px wide meets a flexible record pane at one top edge. Their shared border is the seam; the directory removes its right border and the record removes its left-side corner rounding so the pair reads as one object.
-
-The directory header and record header share a 116px minimum height. Directory rows are a consistent 76px, the list scrolls within a 540px ceiling, and the record continues through status, facts, entry forms, and history as ruled compartments rather than detached cards. Facts use three columns at full width and two below 1100px.
-
-At 900px and below, the directory stacks first, followed by the selected record, actions, and history. An 8px evergreen boundary marks the handoff between directory and record while preserving the outer 10px register silhouette. At 620px and below, status, facts, form, and history sections become single columns; content padding contracts to 12px, editable fields use 16px text, and primary controls remain reachable without horizontal overflow. The Cyventura credit closes the page in a 40px-tall strip aligned bottom-right, using a 46px mark on desktop and 44px on mobile.
-
-**The Joined-at-the-Top Rule.** Directory and record begin on the same edge and share one seam on desktop; responsive stacking preserves their order and visual handoff.
+The layout is unchanged from the product: a 252px rail, a masthead, then each page's own grid. On desktop, the directory and the selected record join into one sheet. At 900px and below, the rail becomes a drawer and the panes stack. At 390px the record, its forms and its order of service stack with no horizontal overflow. On desktop the rail's green runs the full page height.
 
 ## Elevation & Depth
 
-The system is flat by default. Paper tone, white surfaces, and one-pixel mineral rules establish most depth; a low ambient shadow belongs to the joined record pane and the base of the authenticated overview register, while stronger lift is reserved for the modal dialog over its dark evergreen veil. Dashboard supporting panels use either the quiet surface shadow or no shadow.
+The world is flat printed paper. Sheets are separated by a 1px rule and a lighter sheet colour, not by shadow.
 
 ### Shadow Vocabulary
-
-- **Quiet Surface** (`0 1px 2px rgba(18, 61, 44, .06)`): Minimal ambient separation for ordinary panels outside the joined register.
-- **Joined Overview** (`0 12px 34px rgba(18, 61, 44, .06)`): One low shadow under the metric base of the authenticated overview register.
-- **Joined Record** (`0 12px 34px rgba(18, 61, 44, .07)`): A single low shadow under the record pane, never repeated on its inner sections.
-- **Dialog Lift** (`0 24px 70px rgba(18, 61, 44, .18)`): Reserved for the person form above the modal backdrop.
+- **Dialog** (`0 18px 48px rgba(18, 48, 31, .18)`): modals only.
+- **Focus glow** (`0 0 0 3px rgba(31, 77, 53, .22)`): focused fields.
 
 ### Named Rules
-
-**The Flat-by-Default Rule.** Use rules and tonal adjacency first; shadows never turn status, facts, forms, or history into a floating-card pile.
+**The One-Elevation Rule.** Only dialogs float. A new surface that wants a shadow is a sheet with a rule.
 
 ## Shapes
 
-Corners are restrained and functional: navigation uses 5px, controls use 6px, dashboard supporting panels and other ordinary surfaces use 8px, and joined registers and dialogs use 10px. Joined registers round only their outside corners, leaving metric cells and center seams square. Directory rows, status cells, fact cells, form halves, and history sections stay square inside the parent silhouette. Full pills are limited to compact role and count states; small yellow and evergreen dots mark state without becoming badges.
-
-**The Outer-Edge Rule.** Round the enclosing register, not every compartment inside it.
+Controls are 8px. Sheets are 12px. Pills are reserved for the role pill and count chips. Dots are circles. Joined panes share edges, with inner corners at 0.
 
 ## Components
 
 ### Buttons
-
-- **Shape:** Compact, gently squared controls with a 6px radius and a 44px minimum target.
-- **Primary:** Solid deep evergreen with white text and no shadow; People-directory actions may compress vertically to 40px while retaining a 44px mobile tap target.
-- **Hover / Focus:** Hover shifts to action evergreen without lift. Press moves down 1px. Keyboard focus uses a visible 3px translucent yellow outline with a 3px offset.
-- **Secondary / Text:** Secondary actions use a white fill, strong mineral border, and deep evergreen text. Text actions use deep yellow and underline on hover.
+Primary is solid Action Green with paper text, hovering to Deep Pew. Secondary is the sheet colour with a strong-rule border and green text. Text buttons ("Mark resolved", "Reopen note") are Action Green.
 
 ### Chips
-
-- **Style:** Role and count pills use soft evergreen, action-evergreen text, and a full radius.
-- **State:** Pills summarize context only; selection belongs to the row wash and traveling dot, not to a chip.
+The role pill is an outlined pill on paper. Count chips beside history headings are outlined with tabular figures.
 
 ### Cards / Containers
-
-- **Corner Style:** The care workspace and authenticated overview are 10px outer registers with square internal cells; dashboard supporting panels use an 8px radius.
-- **Background:** The directory uses a cool washed surface, primary work and overview registers use white, supporting states use restrained evergreen or yellow roles, and the page rests on ivory paper.
-- **Shadow Strategy:** Only joined register bases receive low ambient separation; supporting dashboard panels use the quiet surface shadow or none, and internal sections rely on rules.
-- **Border:** One-pixel mineral rules join every section and define the desktop seam.
-- **Internal Padding:** Dense rows use roughly 15px to 20px; major work sections use 20px to 28px.
+Sheets use `paper-sheet`, a 1px `rule` border, a 12px radius and no shadow. The next-care-focus card is the single green sheet on the dashboard. The next-birthday card is a sheet whose rubric carries the due-next dot.
 
 ### Inputs / Fields
-
-- **Style:** Solid subtle-neutral fields with a strong mineral border, 6px radius, and a 46px minimum height; text areas open to at least 104px.
-- **Focus:** Yellow border plus a restrained translucent yellow ring. The directory search applies the ring to its whole joined search shell.
-- **Error / Disabled:** Errors remain literal and announced; disabled committed actions preserve their shape and label while clearly losing availability.
+Fields use `field` with a strong-rule border and an 8px radius. On focus they take a green border and the focus glow. Placeholders are #737a70.
 
 ### Navigation
+Items on the rail are on-green-soft with a 42px height. Hover lifts them to paper text on an 8% paper wash. The active item is a paper tab with Deep Pew text and a green icon.
 
-The desktop rail is deep evergreen through the content height. Navigation is left aligned, 5px-rounded, and white at full strength only for the active item; hover and active states use translucent white fills rather than yellow blocks. Mobile uses the compact menu affordance while the page title and task context remain visible.
+### Order of Service (signature)
+Visit history and care notes render as order lines: a serif event name, a flex dotted leader (2px dotted strong rule), then the date and time in tabular sans. A serif-italic period heading (Since last Sabbath / Past month / Earlier) opens each group, followed by a hairline. "Since last Sabbath" runs from the most recent Saturday before today. Open care notes take the due-next dot and an "Open" status in yellow ink. Resolved notes soften to Soft Ink. The full timestamp stays available on each date's title.
 
-### Authenticated Overview Register
-
-The signed-in dashboard greets each approved user by role and profile name, with visible New York time and date kept beside the greeting on wide screens and directly below it on mobile. The greeting compartment and the metric cells form one white register: metrics are separated by mineral rules, use small evergreen or rare yellow dots for state, and never become colorful floating cards. Pastors and administrators use four cells at full desktop width, ushers use three, and mobile becomes one contiguous ruled column without horizontal overflow. Sabbath presentation changes the greeting and icon while the compact yellow time signal stays isolated inside the neutral surface.
-
-**The Joined Overview Rule.** The role-and-name greeting, visible Eastern time, and role-sized metrics remain one contiguous register; the metric cells never become a colorful card row.
-
-### Dashboard Supporting Panels
-
-Trend, queue, recent-visitor, birthday, and community panels use restrained 8px corners with low or no shadow. Community mix is expressed as a ruled total followed by a two-item dot legend, never as a progress ring. A next-care focus is a dark-evergreen button only when it has a real destination; its empty counterpart is a static dark-evergreen status panel with no implied interaction.
-
-### Selected Directory Record
-
-Each directory row is a ruled 76px register line with name and contact on the left and compact context on the right. Selection changes the wash immediately and moves one shared 6px yellow dot to the selected row over `190ms cubic-bezier(.22, .75, .28, 1)`. `aria-pressed` communicates the same state to assistive technology, and reduced-motion preferences remove the travel transition.
-
-**The One Marker Rule.** One shared dot travels between records; never create a decorative marker per row or add selection spectacle.
-
-### Care Record Sections
-
-Status summaries, person facts, visit entry, support entry, and history are contiguous cells. Status uses green icons, literal state labels, compact metadata, and large tabular counts; form actions align to the start so the next care action remains obvious.
-
-### Person Dialog
-
-The person form is a white 10px dialog over a dark evergreen backdrop. It uses `role="dialog"`, `aria-modal="true"`, and a labelled title; initial focus enters the first enabled control, Tab and Shift+Tab stay trapped, Escape or a direct backdrop click closes it, and focus returns to the prior element. These interaction rules are part of the component, not optional polish.
-
-### Site Credit
-
-The Cyventura mark is a compact, transparent footer element at the bottom-right. It never becomes a promotional banner, floats over content, or competes with the care workflow.
+### Masthead
+The page name is in serif, the description sits in Muted below it, and a 3px double strong rule spans the content width beneath.
 
 ## Do's and Don'ts
 
 ### Do:
-
-- **Do** keep evergreen responsible for navigation, trust, and committed actions.
-- **Do** use yellow sparingly for the church mark, current record, guidance, and visible focus.
-- **Do** pair authenticated role-and-name greetings with visible New York time and joined role-specific metrics.
-- **Do** use ruled metric cells and small state dots, then stack them as one contiguous column on mobile.
-- **Do** reserve clickable care-focus panels for real next actions and render the empty state as static status.
-- **Do** preserve the joined-at-top register seam and compact directory boundary.
-- **Do** stack directory, selected record, actions, and history in that order on mobile.
-- **Do** keep editable fields solid, readable at 16px on small screens, and primary actions at least 44px.
-- **Do** preserve the shared selection marker, reduced-motion override, dialog focus trap, Escape close, and focus restoration.
-- **Do** keep the Cyventura footer compact and aligned to the bottom-right.
+- **Do** set every person's name in the serif, wherever it appears.
+- **Do** use the order-line pattern for any chronological care list.
+- **Do** keep yellow to the mark and the due-next dot, with paper between it and green.
+- **Do** keep fields at 16px or larger on mobile and every control at 44px or taller.
+- **Do** use only synthetic, explicitly fictional people in previews and screenshots.
 
 ### Don't:
-
-- **Don't** split the People workspace into a pile of floating cards or add gradients, glass, bevels, or decorative lift.
-- **Don't** split the authenticated overview into colorful floating metric cards.
-- **Don't** turn community mix into a progress ring or make an empty care status look actionable.
-- **Don't** blend evergreen and yellow across large surfaces or use yellow as routine decoration.
-- **Don't** replace literal operational labels with promotional copy, decorative kickers, or dashboard jargon.
-- **Don't** hide primary actions, introduce horizontal overflow, or reduce editable text below 16px on mobile.
-- **Don't** fabricate or expose visitor data in previews, screenshots, or design-system examples.
-- **Don't** enlarge, center, or otherwise promote the footer credit beyond its quiet closing role.
+- **Don't** wash selected rows or panels in yellow; selection is Sunk Paper with a green inset edge.
+- **Don't** add shadows to sheets or coloured side stripes thicker than 1px.
+- **Don't** put uppercase kickers above headings; use a serif-italic rubric in sentence case.
+- **Don't** load fonts from a third-party host; the CSP allows only `'self'`.
+- **Don't** restyle the local `/crm` mode from this system; it follows `CRM_DESIGN.md`.

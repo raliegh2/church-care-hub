@@ -1,0 +1,627 @@
+/*
+  Sabbath bulletin — the visual world for Church Care Hub.
+  Warm bulletin paper, a deep Adventist green shell, a dignified serif for
+  people and page names, Public Sans for everything operational, and care
+  history set like an order of service. Yellow is reserved for the church
+  mark and for whatever is due next; neutral paper always separates it
+  from green. Loaded last so it owns the look without touching behaviour.
+*/
+
+:root {
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans Variable", "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Paper and ink */
+  --paper: #f5f0e4;
+  --paper-sheet: #fffcf4;
+  --paper-sunk: #efe8d8;
+  --ink: #1d2721;
+  --ink-soft: #3c4740;
+  --muted: #5a6158;
+  --rule: #d8ceb8;
+  --rule-strong: #b3a689;
+
+  /* Adventist green (shell, actions, trust) */
+  --pew-950: #12301f;
+  --pew-900: #183e29;
+  --pew-800: #1f4d35;
+  --pew-700: #2b6346;
+  --pew-100: #e3ebe2;
+  --on-green: #f5f0e4;
+  --on-green-soft: #c9d6c9;
+
+  /* Yellow (mark and "due next" only) */
+  --sabbath-yellow: #f2c230;
+  --sabbath-yellow-ink: #6b5108;
+  --sabbath-yellow-wash: #fbf0c4;
+
+  --danger: #9b2f2a;
+
+  /* Legacy token bridge so older layers inherit the new world */
+  --navy-950: var(--pew-900);
+  --navy-900: var(--pew-900);
+  --navy-800: var(--pew-800);
+  --navy-700: var(--pew-700);
+  --green: var(--pew-800);
+  --green-soft: var(--pew-100);
+  --teal-700: var(--sabbath-yellow-ink);
+  --teal-600: var(--sabbath-yellow-ink);
+  --teal-500: var(--sabbath-yellow);
+  --teal-100: var(--sabbath-yellow-wash);
+  --teal-50: var(--sabbath-yellow-wash);
+  --gold-600: var(--sabbath-yellow-ink);
+  --gold-500: var(--sabbath-yellow);
+  --gold-100: var(--sabbath-yellow-wash);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --background: var(--paper);
+  --surface: var(--paper-sheet);
+  --surface-subtle: var(--paper-sunk);
+
+  --align-ink: var(--ink);
+  --align-muted: var(--muted);
+  --align-rule: var(--rule);
+  --align-rule-strong: var(--rule-strong);
+  --align-evergreen-deep: var(--pew-900);
+  --align-evergreen-action: var(--pew-800);
+  --align-evergreen-soft: var(--pew-100);
+  --align-yellow: var(--sabbath-yellow);
+  --align-yellow-deep: var(--sabbath-yellow-ink);
+  --align-yellow-wash: var(--sabbath-yellow-wash);
+  --align-surface-subtle: var(--paper-sunk);
+  --align-joined-shadow: none;
+
+  /* Shape: one radius family, one elevation (modals only) */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 18px 48px rgba(18, 48, 31, .18);
+  --glow-teal: 0 0 0 3px rgba(31, 77, 53, .22);
+
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 0;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body { scrollbar-color: var(--rule-strong) var(--paper); }
+::selection { background: var(--sabbath-yellow-wash); color: var(--pew-950); }
+input, textarea, select, button { font-family: var(--font-sans); }
+input, textarea { caret-color: var(--pew-800); }
+:focus-visible { outline: 2px solid var(--pew-700); outline-offset: 3px; }
+
+h1, h2, h3,
+.person-heading h2,
+.directory-heading h2,
+.panel-title-row h2,
+.section-heading h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--pew-950);
+}
+
+time, .counter strong, .dashboard-metric strong, .history-heading span, td, .table-status { font-variant-numeric: tabular-nums; }
+
+/* ---------- Shell ---------- */
+
+.app-shell { background: var(--paper); }
+
+.sidebar {
+  background: var(--pew-900);
+  color: var(--on-green);
+  border-right: 0;
+}
+
+.sidebar .brand { gap: 12px; }
+
+.brand-mark {
+  background: var(--sabbath-yellow);
+  color: var(--pew-950);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--pew-900), 0 0 0 4px rgba(245, 240, 228, .35);
+}
+
+.sidebar .brand-copy strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--on-green);
+}
+
+.sidebar .brand-copy small { color: var(--on-green-soft); font-size: 12px; }
+
+.sidebar nav { gap: 2px; }
+
+.sidebar nav button {
+  min-height: 42px;
+  border-radius: var(--radius);
+  color: var(--on-green-soft);
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+}
+
+.sidebar nav button svg { color: currentColor; opacity: .85; }
+
+.sidebar nav button:hover {
+  background: rgba(245, 240, 228, .08);
+  color: var(--on-green);
+}
+
+.sidebar nav button.active,
+.sidebar nav button.active:hover {
+  background: var(--paper);
+  color: var(--pew-950);
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.sidebar nav button.active svg { opacity: 1; color: var(--pew-800); }
+
+.sidebar-footer { border-top: 1px solid rgba(245, 240, 228, .16); }
+
+.sidebar .sidebar-role-card {
+  background: transparent;
+  border: 1px solid rgba(245, 240, 228, .18);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.sidebar .sidebar-role-card small {
+  color: var(--on-green-soft);
+  letter-spacing: .04em;
+}
+
+.sidebar .sidebar-role-card strong { color: var(--on-green); font-family: var(--font-serif); font-size: 16px; }
+.sidebar .user-chip strong { color: var(--on-green); }
+.sidebar .user-chip small { color: var(--on-green-soft); }
+.sidebar-footer > button { color: var(--on-green-soft); }
+.sidebar-footer > button:hover { color: var(--on-green); }
+
+/* Masthead: page name set like the bulletin's title, closed by a double rule */
+
+.workspace { background: var(--paper); }
+
+.workspace > header {
+  background: var(--paper);
+  border-bottom: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+.workspace > header::after {
+  content: "";
+  position: absolute;
+  left: var(--masthead-inset, 48px);
+  right: var(--masthead-inset, 48px);
+  bottom: 0;
+  border-bottom: 3px double var(--rule-strong);
+}
+
+.workspace-heading h1 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  color: var(--pew-950);
+}
+
+.workspace-heading p { color: var(--muted); font-size: 15px; }
+
+.workspace-role-pill {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--pew-900);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ---------- Controls ---------- */
+
+.primary,
+.file-button {
+  background: var(--pew-800);
+  color: var(--on-green);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.primary:hover:not(:disabled),
+.file-button:hover { background: var(--pew-950); }
+
+.primary:disabled { background: #8a9a8c; color: #f5f0e4; opacity: 1; }
+
+.secondary {
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule-strong);
+  color: var(--pew-900);
+  border-radius: var(--radius);
+}
+
+.secondary:hover { border-color: var(--pew-700); background: var(--paper-sheet); }
+
+input, select, textarea {
+  background: var(--paper-sheet);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+input::placeholder, textarea::placeholder { color: #737a70; }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--pew-700);
+  box-shadow: var(--glow-teal);
+}
+
+/* ---------- Sheets (panels) ---------- */
+
+.panel,
+.care-directory,
+.person-detail,
+.dashboard-welcome,
+.status-card,
+.system-health-card,
+.auth-card,
+.import-preview,
+.redesign-dashboard .panel,
+.redesign-admin .panel {
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.care-people-layout { gap: 0; }
+
+.care-directory { border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--paper-sheet); }
+.person-detail { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; border-left: 0; }
+
+.directory-heading h2 { font-size: 26px; }
+
+.directory-search,
+.care-directory .search { background: var(--paper-sheet); }
+
+/* Directory rows: a printed roll, names in serif */
+
+.person-rows > button,
+.people-list > button,
+.person-rows .person-row {
+  background: transparent;
+  border-color: var(--rule);
+}
+
+.person-rows > button strong,
+.people-list button strong {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pew-950);
+}
+
+.person-rows > button.active,
+.person-rows > button[aria-current="true"],
+.people-list button.active {
+  background: var(--paper-sunk);
+  box-shadow: inset 3px 0 0 var(--pew-800);
+}
+
+.person-heading h2 { font-size: 32px; letter-spacing: -.015em; }
+
+.care-status-grid,
+.person-facts { background: var(--paper-sheet); }
+
+.person-fact small,
+.dashboard-metric > span,
+.counter span {
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.care-entry { background: var(--paper-sheet); }
+.care-entry .subheading h3 { font-size: 21px; }
+.care-entry .subheading svg { color: var(--pew-800); }
+
+/* ---------- Signature: care history as an order of service ---------- */
+
+.history-grid { background: var(--paper-sunk); border-top: 3px double var(--rule-strong); }
+
+.history-heading h3 {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.history-heading span {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-soft);
+}
+
+.order-group {
+  margin: 18px 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--pew-800);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-group::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--rule);
+}
+
+.order-group:first-child { margin-top: 10px; }
+
+.timeline-list article {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 12px 0;
+  box-shadow: none;
+}
+
+.order-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.order-line strong {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pew-950);
+  white-space: nowrap;
+}
+
+.order-leader {
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted var(--rule-strong);
+  transform: translateY(-4px);
+}
+
+.order-line time {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.timeline-list article p { margin: 6px 0 0; color: var(--ink-soft); }
+
+.order-status {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Due next: the one place yellow speaks inside a record */
+.open-note .order-line strong::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--sabbath-yellow);
+  box-shadow: 0 0 0 1px var(--sabbath-yellow-ink);
+  vertical-align: 2px;
+}
+
+.open-note .order-status { color: var(--sabbath-yellow-ink); }
+.resolved-note .order-line strong { color: var(--ink-soft); }
+
+/* ---------- Dashboard ---------- */
+
+.dashboard-welcome h2 { font-size: 30px; }
+
+.dashboard-metric,
+.counter {
+  background: var(--paper-sheet);
+  border-color: var(--rule);
+  box-shadow: none;
+}
+
+.dashboard-metric strong,
+.counter strong {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--pew-950);
+}
+
+.priority-row { border-color: var(--rule); }
+.priority-person strong { font-family: var(--font-serif); font-size: 16px; }
+
+.person-avatar {
+  background: var(--paper-sunk);
+  color: var(--pew-900);
+  border: 1px solid var(--rule);
+  font-family: var(--font-serif);
+}
+
+.birthday-spotlight {
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule);
+  box-shadow: none;
+}
+
+.birthday-spotlight h3, .birthday-spotlight strong { font-family: var(--font-serif); }
+
+.next-follow-up-card {
+  background: var(--pew-900);
+  color: var(--on-green);
+  border: 0;
+  box-shadow: none;
+}
+
+.next-follow-up-card strong,
+.next-follow-up-card h3 { color: var(--on-green); font-family: var(--font-serif); }
+
+.next-follow-up-card p,
+.next-follow-up-card small,
+.next-follow-up-card span { color: var(--on-green-soft); }
+
+/* ---------- Tables and registers ---------- */
+
+table thead th,
+.admin-access-table th {
+  background: var(--paper-sunk);
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+
+table td { border-color: var(--rule); }
+
+/* ---------- Modal ---------- */
+
+.modal,
+.person-form-modal {
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Auth ---------- */
+
+.auth-layout { background: var(--paper); }
+.auth-visual { background: var(--pew-900); color: var(--on-green); }
+
+
+/* ---------- Round-one fixes ---------- */
+
+/* The rail is a full-height green column on desktop, even on long pages */
+@media (min-width: 901px) {
+  body:has(.app-shell),
+  .app-shell { background: linear-gradient(to right, var(--pew-900) 0 252px, var(--paper) 252px); }
+}
+
+.person-rows > button.selected,
+.person-rows button.selected {
+  background: var(--paper-sunk);
+  border-color: var(--rule);
+  box-shadow: inset 3px 0 0 var(--pew-800);
+}
+
+.selection-marker { background: var(--pew-800); }
+
+.person-rows > button strong { font-size: 16px; }
+
+.care-entry input,
+.care-entry select,
+.care-entry textarea,
+.person-form-modal input,
+.person-form-modal select,
+.person-form-modal textarea,
+.directory-search input {
+  background: #fffefa;
+  border-color: var(--rule-strong);
+}
+
+.priority-person strong { font-size: 15px; }
+.priority-row { grid-template-columns: auto 190px minmax(0, 1fr) auto; }
+@media (max-width: 620px) { .priority-row { grid-template-columns: auto 1fr auto; } }
+
+/* Rubric labels: sentence case, serif italic, not shouted kickers */
+.dashboard-birthday-card > small,
+.next-follow-up-card > small,
+.birthday-spotlight small {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.redesign-dashboard .dashboard-birthday-card,
+.dashboard-birthday-card {
+  background: var(--paper-sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.redesign-dashboard .dashboard-birthday-card:hover,
+.dashboard-birthday-card:hover { transform: none; box-shadow: none; border-color: var(--rule-strong); }
+.redesign-dashboard .dashboard-birthday-card small,
+.dashboard-birthday-card > small { color: var(--sabbath-yellow-ink); }
+.dashboard-birthday-card strong { font-family: var(--font-serif); font-size: 19px; color: var(--pew-950); }
+.dashboard-birthday-card > svg:first-child,
+.dashboard-birthday-card > svg:last-child { color: var(--sabbath-yellow-ink); }
+
+.next-follow-up-card { border-radius: var(--radius-lg); }
+.next-follow-up-card > small { color: var(--on-green-soft); }
+.next-follow-up-card:hover { background: var(--pew-950); transform: none; }
+
+.birthday-spotlight-icon { background: var(--sabbath-yellow); box-shadow: none; border-radius: 50%; }
+.birthday-spotlight::after { display: none; }
+
+/* Birthdays: a ruled roll, names in serif, like the bulletin's birthday list */
+.birthday-list { gap: 0; }
+.birthday-list article {
+  min-height: 64px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+}
+.birthday-list article:hover { background: transparent; transform: none; }
+.birthday-list strong { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--pew-950); }
+.birthday-avatar { background: var(--paper-sunk); color: var(--pew-900); border: 1px solid var(--rule); }
+.birthday-list em { background: transparent; border: 1px solid var(--rule-strong); color: var(--ink-soft); font-weight: 600; }
+.birthday-list em.today { background: var(--sabbath-yellow-wash); border-color: var(--sabbath-yellow); color: var(--sabbath-yellow-ink); }
+.birthday-spotlight > strong { color: var(--sabbath-yellow-ink); font-family: var(--font-serif); }
+.birthday-spotlight small { color: var(--sabbath-yellow-ink); }
+
+@media (max-width: 900px) {
+  :root { --masthead-inset: 20px; }
+  .workspace-heading h1 { font-size: 30px; }
+  .care-directory { border-radius: var(--radius-lg); }
+  .person-detail { border-radius: var(--radius-lg); border-left: 1px solid var(--rule); border-top: 3px double var(--rule-strong); }
+  .care-people-layout { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+.text-btn,
+.compact-action { color: var(--pew-800); }
+.text-btn:hover,
+.compact-action:hover { color: var(--pew-950); }
+
+/* Due next on the dashboard: the same yellow dot that marks an open care note */
+.dashboard-birthday-card > small::before,
+.birthday-spotlight small::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--sabbath-yellow);
+  box-shadow: 0 0 0 1px var(--sabbath-yellow-ink);
+  vertical-align: 1px;
+}

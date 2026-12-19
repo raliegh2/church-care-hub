@@ -6,3 +6,7 @@
 - Make visitor rows and the selected record feel like one professional register, not a pile of cards.
 - Keep all essential controls usable at 320px and all editable fields at least 16px on mobile.
 - Use only synthetic records in visual verification.
+
+## Direction contract
+
+The People care workspace follows the Sabbath Bulletin direction contract recorded in `.impeccable/direction-contract.md` (THESIS, OWN-WORLD, STORY, FIRST VIEWPORT, FORM with `seed: none (unavailable)`, FINISH). It supersedes the Welcome Desk Handoff contract.

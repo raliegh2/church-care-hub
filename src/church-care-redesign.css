@@ -770,11 +770,11 @@ button:active:not(:disabled) { transform: translateY(1px); }
 }
 
 @media (max-width: 900px) {
-  .workspace > header { background: #fff; }
+  .workspace > header { background: var(--background); }
   .care-people-layout { display: block; min-height: 0; overflow: visible; }
   .care-directory {
     border-right: 1px solid var(--line) !important;
-    border-bottom: 8px solid var(--navy-950) !important;
+    border-bottom: 1px solid var(--line) !important;
     border-radius: 10px 10px 0 0 !important;
   }
   .person-detail {

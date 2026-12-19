@@ -8,16 +8,7 @@
         "rule": "overused-font",
         "value": "plus jakarta sans",
         "createdAt": "2026-12-19T02:56:25.520Z",
-        "reason": "DESIGN.md Workhorse Rule: Plus Jakarta Sans is the brand's single sans family"
-      },
-      {
-        "rule": "border-accent-on-rounded",
-        "value": "*",
-        "files": [
-          "src/church-care-redesign.css"
-        ],
-        "createdAt": "2026-12-19T02:56:25.552Z",
-        "reason": "DESIGN.md: 8px evergreen boundary marks the directory-to-record handoff at 900px and below"
+        "reason": "Plus Jakarta Sans remains only in the local /crm mode governed by CRM_DESIGN.md and its legacy @font-face; the care workspace type is Source Serif 4 + Public Sans (DESIGN.md: Sabbath Bulletin)"
       }
     ]
   }
