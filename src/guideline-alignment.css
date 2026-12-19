@@ -1,0 +1,572 @@
+/*
+ * Welcome Desk Handoff alignment layer.
+ * Loaded last so the older surface sheets keep working while every route
+ * follows DESIGN.md: joined registers, rules before shadows, literal labels,
+ * evergreen for committed actions and yellow only for identity, current
+ * context, guidance and focus. Presentation only: no behaviour lives here.
+ */
+
+:root {
+  --align-ink: #24312c;
+  --align-muted: #64716b;
+  --align-rule: #d9e0dc;
+  --align-rule-strong: #bac7c0;
+  --align-evergreen-deep: #123d2c;
+  --align-evergreen-action: #245b43;
+  --align-evergreen-soft: #e8f0eb;
+  --align-yellow: #f4c430;
+  --align-yellow-deep: #987316;
+  --align-yellow-wash: #fff8d8;
+  --align-surface-subtle: #f7f8f5;
+  --align-joined-shadow: 0 12px 34px rgba(18, 61, 44, .06);
+}
+
+/* Shared: small state dot used instead of coloured badges. */
+.align-dot,
+.priority-pill::before,
+.role-access-bar > span::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--align-evergreen-action);
+}
+
+/* ---------------------------------------------------------------------------
+ * Attendance: one joined service register.
+ * Service context on top, three ruled counter cells, then the commit strip.
+ * ------------------------------------------------------------------------- */
+.panel.service-bar {
+  margin: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--align-rule);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  box-shadow: none;
+}
+.service-bar label { color: var(--align-ink); font-size: 13px; font-weight: 700; }
+.service-bar input { min-height: 44px; border-radius: 6px; font-size: 16px; }
+.service-bar > div span {
+  color: var(--align-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.service-bar > div strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  color: var(--align-ink);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.service-bar > div strong::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--align-yellow);
+}
+
+.counter-grid {
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: #fff;
+}
+.counter,
+.counter.new,
+.counter.returning,
+.counter.total {
+  min-height: 0;
+  padding: 22px 24px;
+  border: 0;
+  border-right: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: #fff;
+  color: var(--align-ink);
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+.counter:last-child { border-right: 0; }
+.counter {
+  align-content: start;
+  gap: 10px;
+  text-align: left;
+}
+.counter.total { align-content: start; }
+.counter button svg { color: currentColor; }
+.counter:hover { transform: none; box-shadow: none; background: #fff; }
+.counter.total { background: var(--align-surface-subtle); }
+.counter.total:hover { background: var(--align-surface-subtle); }
+.counter svg { width: 18px; height: 18px; color: var(--align-evergreen-action); opacity: 1; }
+.counter > span {
+  color: var(--align-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.counter strong {
+  color: var(--align-ink);
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  animation: none;
+}
+.counter p { margin: 0; color: var(--align-muted); font-size: 13px; }
+.counter button,
+.counter.new button,
+.counter.returning button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--align-evergreen-deep);
+  color: #fff;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.counter button:hover:not(:disabled),
+.counter.new button:hover:not(:disabled),
+.counter.returning button:hover:not(:disabled) {
+  background: var(--align-evergreen-action);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.counter button.counter-remove,
+.counter.new button.counter-remove,
+.counter.returning button.counter-remove {
+  border: 1px solid var(--align-rule-strong);
+  background: #fff;
+  color: var(--align-evergreen-deep);
+  opacity: 1;
+}
+.counter button.counter-remove:hover:not(:disabled) {
+  border-color: var(--align-evergreen-action);
+  background: #fff;
+}
+
+.counter-grid + .panel.action-row {
+  margin: 0;
+  padding: 16px 24px;
+  border: 1px solid var(--align-rule);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--align-surface-subtle);
+  box-shadow: var(--align-joined-shadow);
+}
+
+@media (max-width: 900px) {
+  .counter-grid { grid-template-columns: 1fr; }
+  .counter,
+  .counter.new,
+  .counter.returning,
+  .counter.total { border-right: 0; border-bottom: 1px solid var(--align-rule); }
+  .counter:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 620px) {
+  .panel.service-bar,
+  .counter,
+  .counter.new,
+  .counter.returning,
+  .counter.total,
+  .counter-grid + .panel.action-row { padding: 18px 16px; }
+  .counter strong { font-size: 40px; }
+  .service-bar > div strong { justify-self: start; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Administrator Center: joined metric register, ruled role counts,
+ * neutral table header and one ruled data strip instead of chips.
+ * ------------------------------------------------------------------------- */
+.redesign-admin { display: grid; gap: 24px; }
+.redesign-admin .admin-summary-row {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--align-rule);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--align-joined-shadow);
+}
+.redesign-admin .admin-summary-row .dashboard-metric {
+  min-height: 118px;
+  padding: 20px 22px;
+  border: 0;
+  border-right: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+.redesign-admin .admin-summary-row .dashboard-metric:last-child { border-right: 0; }
+.redesign-admin .admin-summary-row .dashboard-metric:hover {
+  background: var(--align-surface-subtle);
+  box-shadow: none;
+  transform: none;
+}
+.redesign-admin .admin-summary-row .dashboard-metric::before,
+.redesign-admin .admin-summary-row .dashboard-metric::after { display: none; }
+.redesign-admin .admin-summary-row .dashboard-metric > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.redesign-admin .admin-summary-row .dashboard-metric > div span {
+  color: var(--align-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.redesign-admin .admin-summary-row .dashboard-metric > div i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--align-evergreen-action);
+  box-shadow: none;
+}
+.redesign-admin .admin-summary-row .dashboard-metric.gold > div i { background: var(--align-yellow); }
+.redesign-admin .admin-summary-row .dashboard-metric > strong {
+  color: var(--align-ink);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.redesign-admin .admin-summary-row .dashboard-metric > small { color: var(--align-muted); font-size: 13px; }
+
+.redesign-admin .admin-dashboard-grid { align-items: start; }
+.redesign-admin .pending-role-panel,
+.redesign-admin .access-role-card,
+.redesign-admin .system-health-card,
+.redesign-admin .admin-user-access-panel {
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(18, 61, 44, .06));
+}
+.redesign-admin .pending-role-panel { min-height: 0; }
+.redesign-admin .pending-role-panel .compact-empty {
+  min-height: 96px;
+  margin-top: 18px;
+  border-top: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: transparent;
+}
+.redesign-admin .panel-title-row svg { color: var(--align-evergreen-action); }
+
+/* Access by role reads as ruled counts, not progress bars. */
+.redesign-admin .role-access-bar {
+  display: block;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--align-rule);
+}
+.redesign-admin .role-access-bar:first-of-type { margin-top: 14px; border-top: 1px solid var(--align-rule); }
+.redesign-admin .role-access-bar > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.redesign-admin .role-access-bar > span strong { flex: 1; color: var(--align-ink); font-size: 14px; }
+.redesign-admin .role-access-bar > span small {
+  color: var(--align-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.redesign-admin .role-access-bar > i { display: none; }
+
+.redesign-admin .system-health-card dl { gap: 0; border-top: 1px solid var(--align-rule); }
+.redesign-admin .system-health-card dl > div { align-items: center; padding: 10px 0; border-bottom: 1px solid var(--align-rule); }
+.redesign-admin .system-health-card dt { color: var(--align-muted); font-size: 13px; }
+.redesign-admin .system-health-card dd { color: var(--align-ink); font-size: 13px; }
+
+.redesign-admin .admin-access-table thead th,
+.redesign-admin .admin-access-table thead tr {
+  background: var(--align-surface-subtle);
+  color: var(--align-muted);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.redesign-admin .table-wrap { border-radius: 8px; }
+.redesign-admin .status-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--align-rule-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--align-muted);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.redesign-admin .status-toggle.active {
+  border-color: var(--align-rule-strong);
+  background: #fff;
+  color: var(--align-evergreen-deep);
+}
+.redesign-admin .status-toggle.active::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--align-evergreen-action);
+  vertical-align: 1px;
+}
+
+.redesign-admin .admin-data-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--align-rule);
+  border-radius: 8px;
+  background: #fff;
+}
+.redesign-admin .admin-data-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-right: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--align-muted);
+  font-size: 13px;
+  box-shadow: none;
+}
+.redesign-admin .admin-data-footer > span:last-child { border-right: 0; }
+.redesign-admin .admin-data-footer svg { flex: 0 0 auto; color: var(--align-evergreen-action); }
+
+@media (max-width: 1100px) {
+  .redesign-admin .admin-data-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .redesign-admin .admin-data-footer > span { border-bottom: 1px solid var(--align-rule); }
+  .redesign-admin .admin-data-footer > span:first-child { grid-column: 1 / -1; }
+  .redesign-admin .admin-summary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .redesign-admin .admin-summary-row .dashboard-metric:nth-child(2n) { border-right: 0; }
+  .redesign-admin .admin-summary-row .dashboard-metric:nth-child(-n+2) { border-bottom: 1px solid var(--align-rule); }
+}
+
+@media (max-width: 620px) {
+  .redesign-admin .admin-summary-row { grid-template-columns: 1fr; }
+  .redesign-admin .admin-summary-row .dashboard-metric { border-right: 0; border-bottom: 1px solid var(--align-rule); }
+  .redesign-admin .admin-summary-row .dashboard-metric:last-child { border-bottom: 0; }
+  .redesign-admin .admin-data-footer { grid-template-columns: 1fr; }
+  .redesign-admin .admin-data-footer > span:first-child { grid-column: auto; }
+  .redesign-admin .admin-data-footer > span { border-right: 0; border-bottom: 1px solid var(--align-rule); }
+  .redesign-admin .admin-data-footer > span:last-child { border-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Dashboard priority queue: state by wording and a dot, not coloured pills.
+ * ------------------------------------------------------------------------- */
+.priority-pill,
+.priority-pill.high,
+.priority-pill.medium,
+.priority-pill.low {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--align-ink);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.priority-pill.high::before { background: var(--align-evergreen-deep); }
+.priority-pill.medium::before { background: var(--align-yellow); }
+.priority-pill.low::before { background: var(--align-rule-strong); }
+.priority-pill.low { color: var(--align-muted); }
+
+/* ---------------------------------------------------------------------------
+ * People register: compact directory pager, filled fact rows, history counts.
+ * ------------------------------------------------------------------------- */
+.care-directory > .action-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--align-rule);
+  border-bottom: 1px solid var(--align-rule);
+  background: transparent;
+}
+.care-directory > .action-row .secondary {
+  width: auto;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.care-directory > .action-row [role="status"] {
+  color: var(--align-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* A short last row of facts stretches to close the register edge. */
+.person-fact:last-child:nth-child(3n+1) { grid-column: 1 / -1; border-right: 0; }
+.person-fact:last-child:nth-child(3n+2) { grid-column: span 2; border-right: 0; }
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.history-heading h3 { margin: 0; }
+.history-heading span {
+  min-width: 28px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--align-evergreen-soft);
+  color: var(--align-evergreen-action);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .person-fact:last-child:nth-child(3n+1),
+  .person-fact:last-child:nth-child(3n+2) { grid-column: auto; }
+  .person-fact:last-child:nth-child(2n+1) { grid-column: 1 / -1; border-right: 0; }
+}
+
+@media (max-width: 900px) {
+  .care-directory > .action-row .secondary { min-height: 44px; }
+}
+
+@media (max-width: 620px) {
+  .person-fact:last-child:nth-child(n) { grid-column: auto; }
+  .care-directory > .action-row { padding: 8px 12px; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Birthdays: flat current-context spotlight and ruled lists.
+ * ------------------------------------------------------------------------- */
+.birthday-spotlight {
+  min-height: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--align-rule);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--align-joined-shadow);
+}
+.birthday-spotlight::after { display: none; }
+.birthday-spotlight-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--align-yellow-wash);
+  color: var(--align-yellow-deep);
+  box-shadow: none;
+}
+.birthday-spotlight-icon svg { width: 24px; height: 24px; }
+.birthday-spotlight small {
+  color: var(--align-yellow-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.birthday-spotlight h2 { color: var(--align-ink); font-size: 29px; font-weight: 700; }
+.birthday-spotlight > strong { color: var(--align-ink); font-size: 34px; }
+.birthday-panel { padding: 24px; border-radius: 8px; }
+.birthday-list { gap: 0; border-top: 1px solid var(--align-rule); }
+.birthday-list article {
+  min-height: 64px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: transparent;
+}
+.birthday-list article:hover { background: transparent; transform: none; }
+.birthday-avatar { background: var(--align-evergreen-soft); color: var(--align-evergreen-action); }
+.birthday-list em,
+.birthday-list em.today {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--align-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+.birthday-list em.today { color: var(--align-yellow-deep); font-weight: 700; }
+.birthday-empty { border-radius: 8px; }
+
+@media (max-width: 620px) {
+  .birthday-spotlight { padding: 20px 16px; }
+  .birthday-spotlight h2 { font-size: 25px; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Import: legible joined stepper, readable dropzone, ruled mapping list.
+ * ------------------------------------------------------------------------- */
+.import-stepper { border-radius: 10px; box-shadow: none; }
+.import-stepper > span { border-right-color: var(--align-rule); }
+.import-stepper strong { color: var(--align-ink); font-size: 13px; }
+.import-stepper small { color: var(--align-muted); font-size: 11px; }
+.import-stepper i { width: 28px; height: 28px; background: var(--align-evergreen-soft); color: var(--align-evergreen-action); font-size: 12px; }
+.import-stepper .complete { background: #fff; }
+.import-stepper .complete i { background: var(--align-evergreen-deep); color: #fff; }
+.import-stepper .active { background: var(--align-yellow-wash); }
+.import-stepper .active i { background: var(--align-yellow); color: var(--align-ink); transform: none; }
+
+.import-dropzone,
+.file-button.import-dropzone {
+  border: 1px dashed var(--align-rule-strong);
+  border-radius: 8px;
+  background: var(--align-surface-subtle);
+  color: var(--align-ink);
+  transform: none;
+}
+.import-dropzone:hover { border-color: var(--align-evergreen-action); background: var(--align-surface-subtle); transform: none; }
+.import-dropzone strong,
+.import-dropzone b { color: var(--align-ink); }
+.import-dropzone svg { color: var(--align-evergreen-action); }
+.import-dropzone span { color: var(--align-muted); font-size: 13px; }
+
+.mapping-list { gap: 0; border-top: 1px solid var(--align-rule); }
+.mapping-list > span {
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--align-rule);
+  border-radius: 0;
+  background: transparent;
+}
+.mapping-list strong { color: var(--align-ink); font-size: 13px; }
+.mapping-list small { color: var(--align-muted); font-size: 13px; }
+.mapping-list > span:last-child { color: var(--align-muted); }
+.mapping-list > span.mapped { background: transparent; color: var(--align-evergreen-action); border-color: var(--align-rule); }
+.mapping-list > span.mapped svg { color: var(--align-evergreen-action); }
+
+@media (max-width: 900px) {
+  .import-stepper > span:nth-child(-n+2) { border-bottom-color: var(--align-rule); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter strong,
+  .counter button { animation: none; transition: none; }
+}

@@ -379,11 +379,11 @@ function PersonDetail({
 
       <section className="history-grid">
         <div>
-          <div className="history-heading"><h3>Visit history</h3><span>{visits.length}</span></div>
+          <div className="history-heading"><h3>Visit history</h3><span aria-label={`${visits.length} visits loaded`}>{visits.length}</span></div>
           <div className="timeline-list">
             {visits.map(visit => (
               <article key={visit.id}>
-                <div><strong>{visit.outcome.replaceAll('_', ' ')}</strong><small>{new Date(visit.visited_at).toLocaleString()}</small></div>
+                <div><strong>{outcomeLabel(visit.outcome)}</strong><small>{new Date(visit.visited_at).toLocaleString()}</small></div>
                 {visit.summary && <p>{visit.summary}</p>}
               </article>
             ))}
@@ -391,11 +391,11 @@ function PersonDetail({
           </div>
         </div>
         <div>
-          <div className="history-heading"><h3>Care notes</h3><span>{notes.length}</span></div>
+          <div className="history-heading"><h3>Care notes</h3><span aria-label={`${notes.length} care notes loaded`}>{notes.length}</span></div>
           <div className="timeline-list">
             {notes.map(note => (
               <article key={note.id} className={note.status === 'resolved' ? 'resolved-note' : ''}>
-                <div><strong>{note.note_type.replaceAll('_', ' ')}</strong><small>{new Date(note.created_at).toLocaleString()} · {note.status}</small></div>
+                <div><strong>{noteTypeLabel(note.note_type)}</strong><small>{new Date(note.created_at).toLocaleString()} · {note.status === 'resolved' ? 'Resolved' : 'Open'}</small></div>
                 <p>{note.note_text}</p>
                 <button className="text-btn compact-action" onClick={() => void onResolveNote(note)}>{note.status === 'resolved' ? 'Reopen note' : 'Mark resolved'}</button>
               </article>
@@ -527,4 +527,30 @@ function PersonForm({
       </form>
     </div>
   );
+}
+
+const OUTCOME_LABELS: Record<string, string> = {
+  completed: 'Visit completed',
+  follow_up_required: 'Follow-up required',
+  no_answer: 'No answer / unable to meet',
+};
+
+const NOTE_TYPE_LABELS: Record<string, string> = {
+  support: 'Support need',
+  prayer: 'Prayer request',
+  follow_up: 'Follow-up action',
+  practical_need: 'Practical assistance',
+};
+
+function readableLabel(value: string): string {
+  const words = value.replaceAll('_', ' ').trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : value;
+}
+
+function outcomeLabel(value: string): string {
+  return OUTCOME_LABELS[value] ?? readableLabel(value);
+}
+
+function noteTypeLabel(value: string): string {
+  return NOTE_TYPE_LABELS[value] ?? readableLabel(value);
 }

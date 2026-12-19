@@ -4,6 +4,7 @@ import './styles.css';
 import './care-workspace.css';
 import './birthdays.css';
 import './church-care-redesign.css';
+import './guideline-alignment.css';
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
