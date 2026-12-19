@@ -1,3 +1,24 @@
 {
-  "buildPath": "code-led"
+  "buildPath": "code-led",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-19T02:56:25.520Z",
+        "reason": "DESIGN.md Workhorse Rule: Plus Jakarta Sans is the brand's single sans family"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/church-care-redesign.css"
+        ],
+        "createdAt": "2026-12-19T02:56:25.552Z",
+        "reason": "DESIGN.md: 8px evergreen boundary marks the directory-to-record handoff at 900px and below"
+      }
+    ]
+  }
 }

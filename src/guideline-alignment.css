@@ -115,7 +115,7 @@
 }
 .counter strong {
   color: var(--align-ink);
-  font-size: 48px;
+  font-size: 29px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.03em;
@@ -182,7 +182,7 @@
   .counter.returning,
   .counter.total,
   .counter-grid + .panel.action-row { padding: 18px 16px; }
-  .counter strong { font-size: 40px; }
+  .counter strong { font-size: 29px; }
   .service-bar > div strong { justify-self: start; }
 }
 
@@ -239,7 +239,7 @@
 .redesign-admin .admin-summary-row .dashboard-metric.gold > div i { background: var(--align-yellow); }
 .redesign-admin .admin-summary-row .dashboard-metric > strong {
   color: var(--align-ink);
-  font-size: 34px;
+  font-size: 29px;
   font-variant-numeric: tabular-nums;
 }
 .redesign-admin .admin-summary-row .dashboard-metric > small { color: var(--align-muted); font-size: 13px; }
@@ -275,10 +275,10 @@
   align-items: center;
   gap: 10px;
 }
-.redesign-admin .role-access-bar > span strong { flex: 1; color: var(--align-ink); font-size: 14px; }
+.redesign-admin .role-access-bar > span strong { flex: 1; color: var(--align-ink); font-size: 13px; }
 .redesign-admin .role-access-bar > span small {
   color: var(--align-ink);
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
 }
@@ -386,7 +386,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--align-ink);
-  font-size: 12px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 700;
   white-space: nowrap;
@@ -442,7 +442,7 @@
   border-radius: 999px;
   background: var(--align-evergreen-soft);
   color: var(--align-evergreen-action);
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   text-align: center;
@@ -491,7 +491,7 @@
   letter-spacing: .04em;
 }
 .birthday-spotlight h2 { color: var(--align-ink); font-size: 29px; font-weight: 700; }
-.birthday-spotlight > strong { color: var(--align-ink); font-size: 34px; }
+.birthday-spotlight > strong { color: var(--align-ink); font-size: 29px; }
 .birthday-panel { padding: 24px; border-radius: 8px; }
 .birthday-list { gap: 0; border-top: 1px solid var(--align-rule); }
 .birthday-list article {
@@ -518,7 +518,7 @@
 
 @media (max-width: 620px) {
   .birthday-spotlight { padding: 20px 16px; }
-  .birthday-spotlight h2 { font-size: 25px; }
+  .birthday-spotlight h2 { font-size: 26px; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -528,7 +528,7 @@
 .import-stepper > span { border-right-color: var(--align-rule); }
 .import-stepper strong { color: var(--align-ink); font-size: 13px; }
 .import-stepper small { color: var(--align-muted); font-size: 11px; }
-.import-stepper i { width: 28px; height: 28px; background: var(--align-evergreen-soft); color: var(--align-evergreen-action); font-size: 12px; }
+.import-stepper i { width: 28px; height: 28px; background: var(--align-evergreen-soft); color: var(--align-evergreen-action); font-size: 11px; }
 .import-stepper .complete { background: #fff; }
 .import-stepper .complete i { background: var(--align-evergreen-deep); color: #fff; }
 .import-stepper .active { background: var(--align-yellow-wash); }

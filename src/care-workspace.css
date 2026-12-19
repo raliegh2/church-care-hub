@@ -420,7 +420,6 @@ button:active:not(:disabled) { transform: scale(.97); }
   border-radius: 12px;
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .08);
-  border-left: 3px solid var(--teal-500);
 }
 .sidebar-role-card small,
 .sidebar-role-card strong,
