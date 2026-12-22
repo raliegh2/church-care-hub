@@ -132,6 +132,13 @@ export function AppShell({
         </div>
       </aside>
 
+      <nav className="ns-bottom" aria-label="Quick navigation">
+        {navigation.filter(item=>['dashboard','visitors','attendance'].includes(item.key)).map(item=>
+          <button key={item.key} aria-current={page===item.key?'page':undefined} onClick={()=>{setOpen(false);setPage(item.key)}}>
+            {item.icon}{item.key==='visitors'?'Visitors':item.key==='dashboard'?'Overview':'Attendance'}
+          </button>)}
+        <button onClick={()=>setOpen(true)} aria-expanded={open}><Menu size={18}/>More</button>
+      </nav>
       <section className="workspace">
         <header>
           <button className="icon-btn mobile-menu" aria-label="Open menu" onClick={() => setOpen(true)}>

@@ -1,0 +1,112 @@
+/* Command Deck / Northstar — authenticated ministry workspace */
+.app-shell{--pine:#0f4c3a;--gold:#efd18a;--rule:#d9e2db;background:#f6f6ef;color:#18362d}
+.app-shell .sidebar{background:#0a372e;border:0;padding:28px 15px 20px;gap:24px}
+.app-shell .sidebar .brand{margin:0 4px 12px}
+.app-shell .sidebar .brand-mark{background:#f4d493;border-radius:50%;color:#0b3d2e}
+.app-shell .sidebar nav{gap:6px}
+.app-shell .sidebar nav button{padding:14px 12px;border-radius:9px;font-size:14px;letter-spacing:-.1px;color:#e3eee7}
+.app-shell .sidebar nav button.active{color:#fff9e7;background:#225947;box-shadow:inset 3px 0 #edcb82}
+.app-shell .sidebar nav button.active svg{color:#ffdb8c}
+.app-shell .sidebar .sidebar-role-card{background:#164437;border-color:#376152}
+.app-shell .workspace>header{background:#fffef9;border-bottom:1px solid var(--rule);box-shadow:none;min-height:98px}
+.app-shell .workspace-heading h1,.app-shell .person-heading h2,.app-shell .birthday-spotlight h2,.app-shell .workspace .dashboard-welcome h2{font:500 clamp(32px,2.65vw,44px)/1.1 Georgia,serif;letter-spacing:-1.3px;text-transform:none}
+.app-shell .workspace-heading p{margin-top:6px;color:#586b62}
+.app-shell .workspace-role-pill{color:#144837;background:#e7efe5;border:0;border-radius:8px}
+.app-shell .workspace .content{max-width:1312px;margin:auto;padding:28px 32px}
+.app-shell .workspace .panel,.app-shell .counter,.app-shell .admin-summary-row,.app-shell .dashboard-metric-grid{border:1px solid var(--rule);border-radius:16px;box-shadow:none;overflow:clip}
+.app-shell .workspace .panel .panel{overflow:visible}
+.app-shell .workspace h2{letter-spacing:-.55px;color:#163b30}
+.app-shell .workspace .primary,.app-shell .counter:not(.total) button:not(.counter-remove){background:#0f4c3a;color:white;border-radius:9px;border-color:#0f4c3a;box-shadow:none}
+.app-shell .workspace button:not(.icon-btn){min-height:44px}
+.app-shell .workspace input,.app-shell .workspace textarea,.app-shell .workspace select{font-size:16px;border-radius:9px;background:#fff;border-color:#c3d1c9}
+.app-shell :focus-visible{outline:3px solid #a1720c;outline-offset:3px}
+.app-shell .workspace .dashboard-welcome{background:#104639 url('/ministry-window.svg') no-repeat right 22px bottom -6px/210px auto;min-height:188px;color:white;padding:28px 265px 28px 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;border:0;border-radius:18px}
+.app-shell .workspace .dashboard-welcome h2{max-width:none;color:#fffaf0}
+.app-shell .dashboard-welcome p{color:#d9e9de}
+.app-shell .workspace .dashboard-eastern-time{color:#ffdc96;background:none;border:0;padding:0;gap:9px}
+.app-shell .workspace .dashboard-eastern-time span{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app-shell .workspace .dashboard-eastern-time :is(small,strong,svg){color:#ffdf9d}
+.app-shell .redesign-dashboard{margin-top:20px;gap:22px}
+.app-shell .dashboard-metric-grid .dashboard-metric{background:white;padding:21px;box-shadow:none}
+.app-shell .dashboard-content-grid.pastor-grid{grid-template-columns:minmax(0,1.7fr) minmax(285px,1fr)}
+.app-shell .dashboard-side-stack{gap:16px}
+.app-shell .dashboard-birthday-card,.app-shell .next-follow-up-card{border-radius:14px}
+.app-shell .care-people-layout{border-radius:16px;overflow:visible;gap:18px;background:transparent}
+.app-shell .workspace .care-directory{background:#fffef9}
+.app-shell .workspace .person-heading{background:#edf3ec;padding:22px;border-bottom:1px solid #d9e2da}
+.app-shell .care-directory .person-row{padding:16px 13px;border-bottom:1px solid #e1e7df}
+.app-shell .care-directory .person-row.active{background:#fff2d3;border-left:4px solid #bb8c21}
+.app-shell .counter-grid .counter.total{background:#0f4c3a;color:white}
+.app-shell .counter.total :is(svg,span,strong,p){color:#fff5d5}
+.app-shell .counter-grid .counter:not(.total) :is(strong,svg,span){color:#0f4c3a}
+.app-shell .counter-grid .counter .counter-remove{background:#f0f4ef;color:#264837;border:0;box-shadow:none}
+.app-shell .birthday-spotlight{border-radius:18px;background:#fff2d6;border:1px solid #ead8ad}
+.app-shell .birthday-spotlight-icon{background:#0f4c3a;color:#ffe4a7}
+.app-shell .admin-summary-row{background:#fff}.app-shell .admin-summary-row article{box-shadow:none;background:#fff}
+.app-shell .admin-summary-row article:after{display:none}
+.app-shell .admin-dashboard-grid .panel{background:white}
+.app-shell .ns-bottom{display:none}
+@media(min-width:901px){.app-shell{grid-template-columns:240px minmax(0,1fr)}.app-shell .workspace>header .mobile-menu,.app-shell .sidebar .sidebar-close{display:none}.app-shell .sidebar{width:240px;overflow-y:auto}}
+@media(max-width:1100px){.app-shell .dashboard-content-grid.pastor-grid{grid-template-columns:1fr}.app-shell .workspace .content{padding:18px}.app-shell .workspace .dashboard-welcome{padding:25px;background-image:none}}
+@media(max-width:900px){.app-shell .workspace{padding-bottom:90px}.app-shell .workspace .content{padding:14px}.app-shell .workspace-heading h1{font-size:28px}.app-shell .workspace .dashboard-welcome h2{font-size:30px}.app-shell .workspace .dashboard-welcome{padding:22px;min-height:0}.app-shell .workspace-role-pill{display:none}.app-shell .ns-bottom{position:fixed;bottom:0;left:0;right:0;z-index:32;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#fffef9;border-top:1px solid #d4dfd4;display:flex;justify-content:space-around}.app-shell .ns-bottom button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#304e42;font:650 12px system-ui;min-height:52px;padding:6px 12px}.app-shell .ns-bottom [aria-current]{background:#e3ede5;border-radius:8px}.app-shell .care-people-layout{grid-template-columns:minmax(0,1fr)}}
+
+.app-shell .workspace .import-dropzone,.app-shell .workspace .import-dropzone strong,.app-shell .workspace .import-dropzone svg{color:#134c3c}
+.app-shell .workspace .import-dropzone{background:#e9f2ec;border:2px dashed #759987}
+.app-shell .workspace .priority-row{min-height:70px;padding:14px 10px}
+.app-shell .workspace .priority-need{font-size:14px;line-height:1.4;color:#314a40}
+.app-shell .dashboard-content-grid .priority-panel{align-self:start}
+.app-shell .priority-person strong{font-size:15px}
+.app-shell .workspace .panel{overflow:visible}
+.app-shell .workspace .person-detail{overflow:hidden}
+body .sanctuary-app .sanctuary-sidebar{background:#0a372e}
+body .sanctuary-app .sanctuary-page-heading{background:#104639;padding:24px 28px;border-radius:16px;margin-bottom:22px}
+body .sanctuary-app .sanctuary-page-heading h1{color:#fffaf0;font:500 38px/1.15 Georgia;letter-spacing:-1px}
+body .sanctuary-app .sanctuary-page-heading p{color:#deeee6}
+body .sanctuary-app .sanctuary-topbar{background:#fffef9}
+body .sanctuary-app .crm-detail{border-radius:14px}
+@media(max-width:900px){.app-shell .workspace .panel{max-width:100%}.app-shell .workspace .person-heading{padding:14px}.app-shell .workspace .care-directory>.action-row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px}.app-shell .workspace .care-directory>.action-row button{padding:6px;font-size:12px}}
+@font-face{font-family:Newsreader;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
+.site-page .auth-layout{display:grid;grid-template-columns:52% minmax(0,1fr);background:#fffdf7;color:#152e27}
+.auth-layout .auth-visual{display:grid;place-items:center;justify-content:center;min-height:0;padding:34px 20px;text-align:center;background:#0c3932;color:#fffbee}
+.auth-layout .auth-visual-content{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:570px}
+.auth-layout .auth-visual-content>*{margin:0;animation:none;opacity:1;transform:none}
+.auth-layout .auth-visual .brand{display:flex;text-align:left;align-items:center;gap:11px}
+.auth-layout .brand-mark{border-radius:50%;background:#f4d493;color:#123f34}
+.auth-layout .window-art{display:block;width:100%;height:clamp(180px,32vh,320px);object-fit:contain}
+.auth-layout .auth-kicker{font-size:11px;font-weight:750;letter-spacing:2.4px;text-transform:uppercase;color:#eed290}
+.auth-layout .auth-visual h2{font:480 clamp(42px,4.3vw,68px)/1.02 Newsreader,Georgia,serif;letter-spacing:-1.9px;max-width:none;color:#fffbee}
+.auth-layout .auth-visual p{color:#d7e5dc;font-size:15px;line-height:1.6;max-width:435px}
+.auth-layout .auth-visual blockquote{background:none;border:0;box-shadow:none;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.auth-layout blockquote strong{font:italic 18px Georgia,serif}
+.auth-layout .auth-visual blockquote span{color:#eed290;font-size:12px}
+.auth-layout .auth-panel{min-height:0;display:grid;grid-template-columns:minmax(0,415px);justify-content:center;align-content:center;background:#fffdf7;padding:42px 30px}
+.auth-layout .auth-card{background:none;width:100%;min-width:0;border:0;border-radius:0;box-shadow:none;padding:0;animation:none}
+.auth-layout .auth-mobile-brand{display:none}
+.auth-layout .auth-card h1{font:530 52px/1.05 Newsreader,Georgia,serif;letter-spacing:-1.6px;margin:0;color:#18362d}
+.auth-layout .auth-card-header p{color:#506258;margin:12px 0 0;font-size:16px;line-height:1.55}
+.auth-layout form{margin-top:28px;display:grid;gap:18px}
+.auth-layout .auth-card label{display:grid;gap:8px;font-size:14px;font-weight:700}
+.auth-layout .auth-card input{width:100%;min-width:0;background:white;border:1px solid #b6c4bc;border-radius:10px;height:52px;padding:0 15px;font-size:16px;color:#18362d}
+.auth-layout .auth-inline-action{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;color:#506258}
+.auth-layout .auth-card .text-btn{color:#10503b;font-size:14px;min-height:40px}
+.auth-layout .auth-card .auth-submit{background:#104936;color:white;height:54px;border-radius:10px;font-size:16px;box-shadow:none;border:0}
+.auth-layout .auth-card .auth-switch{margin-top:26px;border-top:1px solid #dce0d6;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}
+.auth-layout .notice.error{color:#862d19;background:#fff0de;border:0;border-left:4px solid #b05124;padding:14px}
+.auth-layout :focus-visible{outline:3px solid #99661a;outline-offset:3px}
+@media(max-width:800px){
+.site-page .auth-layout{display:flex;flex-direction:column;justify-content:flex-start}
+.auth-layout .auth-visual{padding:16px 6px 0;flex:none}
+.auth-layout .auth-visual-content{gap:7px}
+.auth-layout .auth-visual .window-art{height:clamp(96px,17vh,145px)}
+.auth-layout .auth-visual :is(h2,p,.auth-kicker,blockquote){display:none}
+.auth-layout .auth-panel{padding:30px 22px 20px}
+.auth-layout .auth-card h1{font-size:39px}
+.auth-layout .auth-card-header p{font-size:14px}
+.auth-layout .auth-card form{margin-top:20px;gap:13px}
+.auth-layout .auth-card input{height:48px}
+.auth-layout .auth-card .auth-switch{margin-top:18px;padding-top:13px}
+.auth-layout .auth-card .text-btn{font-size:13px}
+}
+@media(max-width:360px){.auth-layout .auth-inline-action span{display:none}.auth-layout .auth-inline-action{justify-content:flex-end}}
+
+

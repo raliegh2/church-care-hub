@@ -152,6 +152,7 @@ export function AuthPage({ notice }: { notice?: AuthNotice | null }) {
       <section className="auth-visual">
         <div className="auth-visual-content">
           <Brand subtitle="Care Ministry" />
+          <img className="window-art" src="/ministry-window.svg" alt="" />
           <div className="auth-kicker">Care, coordinated</div>
           <h2>Every person seen.<br />Every need followed.</h2>
           <p>A secure workspace for ushers, pastors and administrators to care for visitors and members with clarity.</p>
